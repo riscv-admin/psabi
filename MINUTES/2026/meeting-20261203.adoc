@@ -1,0 +1,27 @@
+= psABI meeting 3rd December 2026
+
+Attendees: Kito Cheng (chair), Jessica Clarke (vice-chair), Ana Pazos, Bohan Lei, Craig Topper, Jiawei, Joshua, Luke Zhuang, Paul Kirth, Petr Hosek, Sam Elliott, Simon Cook
+
+== Meeting minutes
+
+Last meeting's minutes approved.
+
+== Status updates
+
+Kito: Have been going through internal review. Only a few final PRs since last meeting. Atomic (#521) and PLT (#520) ones merged. New one for big-endian calling convention regarding hard-float calling convention (#535); previous wording relied on being able to reuse wording between scalars and aggregates, but not applicable for big-endian, need slightly different handling. +
+Sam: Doesn't change anything for little-endian, big-endian isn't stable, and not proposing stabilising it for 2.0. LLVM has change for this. +
+Kito: Last one is around COFF. Does anyone have any updates? Maybe someone has managed to make any connections? Jiawei, do you have any info? +
+Jiawei: Have a prototype patch with some tests for binutils. Still need to discuss what the final encoding choices should be. +
+Kito: After this meeting is the end of the internal review period, plan to make new release. Will send email to psABI and other relevant lists for public review. Official period is a month but intend to leave for a bit longer given it overlaps Christmas. +
+Sam: Think that's sensible. RISC-V have already said there will be a bit of a delay over the holidays.
+
+== End-of-year review
+
+Sam: RVI have requested an end-of-year review update for the toolchain SIG. Have you been asked for that? +
+Ana: Previously did psABI as part of that. Should do the same. +
+Jessica: Is this just for SIGs then? Haven't seen anything in my inbox but could have missed it. +
+Ana: Yes, believe so. +
+Jessica: Can easily help put slides together. +
+Sam: Think it's more a survey.
+
+Luke: Had some issues getting GCC patch in for TLSDESC. Some concerns around ABI, LSM pass failed to lift TLSDESC call out of vector loop, but after further discussion now happy and unblocked.
